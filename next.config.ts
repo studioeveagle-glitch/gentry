@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
+  experimental: {
+    turbo: {
+      root: '/root/Zentry',
+    },
+  },
 };
 
 export default nextConfig;

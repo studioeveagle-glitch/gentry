@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/all";
-import { ArrowRight, Play } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -165,6 +164,8 @@ const Hero = ({ isLoaded = true }: HeroProps) => {
         {/* Gradient Overlays */}
         <div className="absolute inset-0 bg-gradient-to-b from-eveagle-bg/60 via-eveagle-bg/40 to-eveagle-bg" />
         <div className="absolute inset-0 bg-gradient-to-r from-eveagle-bg/80 via-transparent to-eveagle-bg/60" />
+        {/* Bottom fade for smooth transition to Showcase */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-eveagle-bg to-transparent" />
       </div>
 
       {/* Content */}
@@ -202,24 +203,105 @@ const Hero = ({ isLoaded = true }: HeroProps) => {
             and campaigns—crafted with clarity and built to perform.
           </p>
 
-          {/* CTAs */}
-          <div ref={ctaRef} className="flex flex-wrap gap-4">
+          {/* CTA - GameBoy Style 3D Button */}
+          <div ref={ctaRef} className="flex justify-start">
             <button
-              onClick={() => scrollToSection("#features")}
-              className="btn-primary flex items-center gap-2 group"
+              onClick={(e) => {
+                // First complete the press animation
+                e.currentTarget.style.transform = 'translateY(13px)';
+                e.currentTarget.style.boxShadow = `
+                  0 0px 0 #CC3D22,
+                  0 1px 0 #CC3D22,
+                  0 2px 0 #CC3D22,
+                  0 3px 0 #CC3D22,
+                  0 4px 0 #992D19,
+                  0 5px 0 #992D19,
+                  0 6px 0 #992D19,
+                  0 7px 0 #992D19,
+                  0 8px 10px rgba(0, 0, 0, 0.5)
+                `;
+                
+                // Wait for click animation to finish, then scroll
+                setTimeout(() => {
+                  const contactSection = document.querySelector('#contact');
+                  contactSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 150);
+              }}
+              className="gameboy-btn relative inline-flex items-center justify-center px-10 py-4 text-base font-bold uppercase tracking-wider text-white transition-all duration-75 cursor-pointer"
+              style={{
+                background: 'linear-gradient(180deg, #FF6B4A 0%, #FF4D2E 100%)',
+                boxShadow: `
+                  0 5px 0 #CC3D22,
+                  0 6px 0 #CC3D22,
+                  0 7px 0 #CC3D22,
+                  0 8px 0 #CC3D22,
+                  0 9px 0 #992D19,
+                  0 10px 0 #992D19,
+                  0 11px 0 #992D19,
+                  0 12px 0 #992D19,
+                  0 13px 20px rgba(0, 0, 0, 0.5)
+                `,
+                imageRendering: 'pixelated',
+                borderRadius: '8px',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.boxShadow = `
+                  0 8px 0 #CC3D22,
+                  0 9px 0 #CC3D22,
+                  0 10px 0 #CC3D22,
+                  0 11px 0 #CC3D22,
+                  0 12px 0 #992D19,
+                  0 13px 0 #992D19,
+                  0 14px 0 #992D19,
+                  0 15px 0 #992D19,
+                  0 16px 25px rgba(0, 0, 0, 0.5)
+                `;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = `
+                  0 5px 0 #CC3D22,
+                  0 6px 0 #CC3D22,
+                  0 7px 0 #CC3D22,
+                  0 8px 0 #CC3D22,
+                  0 9px 0 #992D19,
+                  0 10px 0 #992D19,
+                  0 11px 0 #992D19,
+                  0 12px 0 #992D19,
+                  0 13px 20px rgba(0, 0, 0, 0.5)
+                `;
+              }}
+              onMouseDown={(e) => {
+                e.currentTarget.style.transform = 'translateY(13px)';
+                e.currentTarget.style.boxShadow = `
+                  0 0px 0 #CC3D22,
+                  0 1px 0 #CC3D22,
+                  0 2px 0 #CC3D22,
+                  0 3px 0 #CC3D22,
+                  0 4px 0 #992D19,
+                  0 5px 0 #992D19,
+                  0 6px 0 #992D19,
+                  0 7px 0 #992D19,
+                  0 8px 10px rgba(0, 0, 0, 0.5)
+                `;
+              }}
+              onMouseUp={(e) => {
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.boxShadow = `
+                  0 8px 0 #CC3D22,
+                  0 9px 0 #CC3D22,
+                  0 10px 0 #CC3D22,
+                  0 11px 0 #CC3D22,
+                  0 12px 0 #992D19,
+                  0 13px 0 #992D19,
+                  0 14px 0 #992D19,
+                  0 15px 0 #992D19,
+                  0 16px 25px rgba(0, 0, 0, 0.5)
+                `;
+              }}
             >
-              Explore Services
-              <ArrowRight
-                size={18}
-                className="group-hover:translate-x-1 transition-transform duration-300"
-              />
-            </button>
-            <button
-              onClick={() => scrollToSection("#about")}
-              className="btn-secondary flex items-center gap-2"
-            >
-              <Play size={16} />
-              Watch Showreel
+              Book a Call
             </button>
           </div>
         </div>
